@@ -13,10 +13,10 @@ document.getElementById("gpsForm").addEventListener("submit", function (e) {
     { lat: parseFloat(coord4[0]), lng: parseFloat(coord4[1]) }
   ];
 
-  fetch("http://127.0.0.1:5000/process-gps", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ coordinates: coords })
+  fetch('https://backend-kisan-1.onrender.com/process-gps', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ coords: coords })
   })
     .then(res => res.json())
     .then(data => {
